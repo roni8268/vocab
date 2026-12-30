@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>每日背單字</title>
 <meta name="claude:search" content="手機版的多益背單字工具，收錄 1,000 個單字，分 400、600、800、990 分四級。每天學固定數量的新單字，翻開綠色墊板看中文與例句，並依記憶程度自動安排複習。可以聽發音，也有例句填空、中翻英、拼字、聽力練習，以及易混淆字對照和字根提示。有今日進度、熟悉度地圖、複習預告與單字搜尋。米色底配鼠尾草綠的護眼介面，有貓咪陪著背。English: TOEIC vocabulary flashcards with spaced repetition.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="背單字">
 <meta name="theme-color" content="#4b7562">
@@ -12,8 +12,8 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
 /* 設計概念：背單字用的墊板，配一隻陪讀的貓。柔和的綠色代表「墊板」與「熟悉度」，底色用米色降低刺眼感，陶土色只用在答錯 */
-:root{color-scheme:light dark;--bg:light-dark(#faf6ec,#1b1f1c);--ink:light-dark(#2c352f,#e4e6dc);--mut:light-dark(#626a60,#a3aca1);--line:light-dark(#e3ddcd,#333a35);--soft:light-dark(#f1ebdc,#262c28);--acc:light-dark(#4b7562,#47735f);--pale:light-dark(#b3cfbe,#365545);--rtx:light-dark(#3d6a55,#9cc7b0);--warn:light-dark(#a34d2e,#eda88c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#faf6ec;--ink:#2c352f;--mut:#626a60;--line:#e3ddcd;--soft:#f1ebdc;--acc:#4b7562;--pale:#b3cfbe;--rtx:#3d6a55;--warn:#a34d2e}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1f1c;--ink:#e4e6dc;--mut:#a3aca1;--line:#333a35;--soft:#262c28;--acc:#47735f;--pale:#365545;--rtx:#9cc7b0;--warn:#eda88c;}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -161,6 +161,10 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-w
 dialog .in{padding-block:14px 26px}dialog header{display:flex;justify-content:space-between;align-items:center;margin-right:-10px}
 .set{margin-top:18px}.set p{font-weight:600}
 #dk textarea{display:block;width:100%;height:84px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;resize:none}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+nav{padding-bottom:env(safe-area-inset-bottom,0px)}
+#ses{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+dialog .in{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
 @media(min-width:640px){dialog{margin:auto;border-radius:22px}}
 #dc .cf:first-of-type{border-top:0}
 </style>
@@ -1348,7 +1352,7 @@ const mix=a=>{for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[
 const modeOf=i=>{if(S.pr)return S.pr;if(S.md[i])return S.md[i];const r=R(i),lad=['cloze','zh','spell'];let m='card';
   if(r)for(let j=Math.min(3,r[0]-1);j>0;j--)if(D.cfg.m.includes(lad[j-1])){m=lad[j-1];break}return S.md[i]=m};
 const form=w=>w[2].slice(w[4],w[4]+w[5]);
-const blank=w=>w[2].replace(new RegExp('(?<![A-Za-z])'+form(w)+'(?![A-Za-z])','gi'),'<span class="bl">&nbsp;</span>');
+const blank=w=>w[2].replace(new RegExp('(^|[^A-Za-z])'+form(w)+'(?![A-Za-z])','gi'),'$1<span class="bl">&nbsp;</span>');
 const DBL='permit ban transfer commit deter submit occur incur scan'.split(' '),IRR='rise seek draw withdraw bear undertake oversee withhold shrink bid fit'.split(' '),UNC='equipment software hardware attendance pollution income data electricity merchandise accounting publicity welfare personnel stock transportation unemployment employment literacy inflation cybersecurity infrastructure expertise compliance catering security staff'.split(' ');
 const infl=(b,t)=>{const y=/[^aeiou]y$/.test(b),d=DBL.includes(b)?b.slice(-1):'';
   return t==='s'?y?b.slice(0,-1)+'ies':/(s|x|ch|sh)$/.test(b)?b+'es':b+'s':t==='ed'?b.endsWith('e')?b+'d':y?b.slice(0,-1)+'ied':b+d+'ed':t==='ing'?(b.endsWith('e')?b.slice(0,-1):b+d)+'ing':b};
